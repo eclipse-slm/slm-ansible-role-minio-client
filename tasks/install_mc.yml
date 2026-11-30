@@ -17,15 +17,42 @@
   failed_when: false
   register: mc_check
 
-- name: "MINIO_CLIENT | Download Minio Client"
+- name: "MINIO_CLIENT | Install Minio Client"
   when: mc_check.rc != 0
-  ansible.builtin.get_url:
-    url: "{{ mc_download_url }}"
-    dest: "{{ mc_bin_path }}"
-    mode: '0755'
-    checksum: "{{ ('sha256:' ~ mc_sha256[mc_arch]) if mc_arch in mc_sha256 else omit }}"
-  register: mc_download
-  changed_when: mc_download is changed
+  block:
+    - name: "MINIO_CLIENT | Create temporary download directory"
+      ansible.builtin.tempfile:
+        state: directory
+        suffix: mcli
+      register: mc_tmp_dir
+
+    - name: "MINIO_CLIENT | Download Minio Client archive"
+      ansible.builtin.get_url:
+        url: "{{ mc_download_url }}"
+        dest: "{{ mc_tmp_dir.path }}/mcli.tar.gz"
+        mode: '0644'
+        checksum: "{{ ('sha256:' ~ mc_sha256[mc_arch]) if mc_arch in mc_sha256 else omit }}"
+
+    - name: "MINIO_CLIENT | Extract Minio Client archive"
+      ansible.builtin.unarchive:
+        src: "{{ mc_tmp_dir.path }}/mcli.tar.gz"
+        dest: "{{ mc_tmp_dir.path }}"
+        remote_src: true
+        include:
+          - "{{ mc_archive_binary }}"
+
+    - name: "MINIO_CLIENT | Install Minio Client binary"
+      ansible.builtin.copy:
+        src: "{{ mc_tmp_dir.path }}/{{ mc_archive_binary }}"
+        dest: "{{ mc_bin_path }}"
+        mode: '0755'
+        remote_src: true
+  always:
+    - name: "MINIO_CLIENT | Remove temporary download directory"
+      when: mc_tmp_dir.path is defined
+      ansible.builtin.file:
+        path: "{{ mc_tmp_dir.path }}"
+        state: absent
 
 - name: "MINIO_CLIENT | Check if Minio Client is installed"
   ansible.builtin.command: "mc --version"

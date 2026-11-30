@@ -24,18 +24,20 @@ An Ansible role for installing, configuring, and managing MinIO Client (mc) and 
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `mc_bin_path` | `/usr/local/bin/mc` | Path where the MinIO Client binary will be installed |
-| `mc_version` | `RELEASE.2025-08-13T08-35-41Z` | mc release to install. The last open-source release; see the note below. |
-| `mc_arch` | derived from `ansible_architecture` | `linux-amd64` or `linux-arm64`. Falls back to `linux-amd64` when facts are not gathered. |
-| `mc_download_url` | GitHub release asset for `mc_version`/`mc_arch` | Full download URL, override to install from a mirror |
-| `mc_sha256` | checksums for the pinned release | Map of `mc_arch` to the expected SHA256. Set to `{}` to skip verification when overriding `mc_version`. |
+| `mc_bin_path` | `/usr/local/bin/mc` | Path where the client binary will be installed |
+| `mc_version` | `RELEASE.2026-11-12T00-00-00Z` | Release of the SILO client (`mcli`) to install, see the note below |
+| `mc_package_version` | derived from `mc_version` | Version used in the release asset names, e.g. `20261112000000.0.0` |
+| `mc_arch` | derived from `ansible_architecture` | `linux_amd64` or `linux_arm64`. Falls back to `linux_amd64` when facts are not gathered. |
+| `mc_download_url` | GitHub release asset of `pgsty/mc` for `mc_version`/`mc_arch` | Full URL of the `.tar.gz` archive, override to install from a mirror |
+| `mc_archive_binary` | `mcli` | Name of the client binary inside the archive |
+| `mc_sha256` | checksums for the pinned release | Map of `mc_arch` to the expected SHA256 of the archive. Set to `{}` to skip verification when overriding `mc_version`. |
 
-> **Note on the download source:** MinIO archived the open-source MinIO Client
-> project and `dl.min.io` now returns HTTP 410 for every download path, so this
-> role installs mc from the GitHub release assets of the last open-source
-> release and verifies the download against a pinned checksum.
-> Point `mc_download_url` at your own mirror if you do not want to depend on
-> the availability of an archived GitHub repository.
+> **Note on the client:** MinIO no longer publishes open-source builds of mc.
+> This role installs `mcli` from [SILO](https://github.com/pgsty/mc), the
+> community-maintained MinIO fork, verifies the archive against a pinned
+> checksum and installs the binary as `mc_bin_path`, so all tasks keep calling
+> `mc`. `mcli` keeps the mc command line and works with SILO and MinIO servers.
+> If `mc` is already on the `PATH`, the download is skipped.
 
 ### Required Variables
 
