@@ -11,7 +11,7 @@ mc_version: RELEASE.2026-11-12T00-00-00Z
 # Package version inside the release asset names, derived from mc_version
 # (RELEASE.2026-11-12T00-00-00Z -> 20261112000000.0.0).
 mc_package_version: "{{ mc_version | regex_replace('^RELEASE\\.(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2})-(\\d{2})-(\\d{2})Z$', '\\1\\2\\3\\4\\5\\6') }}.0.0"
-mc_arch: "{{ 'linux_arm64' if (ansible_architecture | default('x86_64')) in ['aarch64', 'arm64'] else 'linux_amd64' }}"
+mc_arch: "{{ 'linux_arm64' if (ansible_facts['architecture'] | default('x86_64')) in ['aarch64', 'arm64'] else 'linux_amd64' }}"
 mc_download_url: "https://github.com/pgsty/mc/releases/download/{{ mc_version }}/mcli_{{ mc_package_version }}_{{ mc_arch }}.tar.gz"
 # Name of the client binary inside the downloaded archive.
 mc_archive_binary: mcli
