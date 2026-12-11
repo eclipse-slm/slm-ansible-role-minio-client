@@ -27,6 +27,7 @@
   changed_when: false
 
 - name: "MINIO_CLIENT | Create user"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   when: _user not in user_list.stdout
   ansible.builtin.command: "{{ mc_command }} admin user add {{ _alias }} {{ _user }} \"{{ _password }}\""
 
@@ -44,6 +45,7 @@
   ignore_errors: true
 
 - name: "MINIO_CLIENT | Add user to svcacct"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.command: "{{ mc_command }} admin user svcacct add --access-key {{ _access_key }} --secret-key {{ _secret_key }} {{ _alias }} {{ _user }}"
   register: add_user_svcacct
   changed_when: add_user_svcacct.rc == 0
