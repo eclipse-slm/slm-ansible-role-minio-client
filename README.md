@@ -171,3 +171,8 @@ MIT-0
 - **Author**: Benjamin Gotz
 - **Company**: Fraunhofer IPA
 - **Namespace**: eclipse-slm
+
+## Secrets in the output
+
+Tasks whose command line holds a password or key run with `no_log`, because the installer log is shown in the
+installer UI. For debugging, run with `-e slm_log_secrets=true` to see their output; never share such a log.

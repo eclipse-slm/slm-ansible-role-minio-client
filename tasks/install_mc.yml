@@ -64,6 +64,7 @@
     mc_command: "mc"
 
 - name: "MINIO_CLIENT | Configure minio connection alias"
+  no_log: "{{ not (slm_log_secrets | default(false) | bool) }}"
   ansible.builtin.command: "{{ mc_command }} alias set {{ _minio_alias | default('slm') }} {{ minio.url.api.internal }} {{ _minio_root_user }} {{ _minio_root_password }}"
   register: alias_command
   changed_when: false
