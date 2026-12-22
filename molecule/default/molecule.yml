@@ -10,7 +10,7 @@ dependency:
 
 platforms:
   - name: molecule-minio
-    image: "pgsty/silo:RELEASE.2026-11-12T00-00-00Z"
+    image: "pgsty/silo:RELEASE.2026-12-16T00-00-00Z"
     command: silo server --console-address :9091 --address :9000
     ports:
       - "9000:9000"
