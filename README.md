@@ -25,8 +25,8 @@ An Ansible role for installing, configuring, and managing MinIO Client (mc) and 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `mc_bin_path` | `/usr/local/bin/mc` | Path where the client binary will be installed |
-| `mc_version` | `RELEASE.2026-11-12T00-00-00Z` | Release of the SILO client (`mcli`) to install, see the note below |
-| `mc_package_version` | derived from `mc_version` | Version used in the release asset names, e.g. `20261112000000.0.0` |
+| `mc_version` | `RELEASE.2026-12-16T00-00-00Z` | Release of the SILO client (`mcli`) to install, see the note below |
+| `mc_package_version` | derived from `mc_version` | Version used in the release asset names, e.g. `20261216000000.0.0` |
 | `mc_arch` | derived from `ansible_architecture` | `linux_amd64` or `linux_arm64`. Falls back to `linux_amd64` when facts are not gathered. |
 | `mc_download_url` | GitHub release asset of `pgsty/mc` for `mc_version`/`mc_arch` | Full URL of the `.tar.gz` archive, override to install from a mirror |
 | `mc_archive_binary` | `mcli` | Name of the client binary inside the archive |
